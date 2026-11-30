@@ -174,7 +174,7 @@ public class ItineraryService {
             String start,
             String end,
             String companion,
-            String hotelType ,
+            String budget ,
             String travelMode
     )
 
@@ -184,33 +184,9 @@ public class ItineraryService {
     	
     	boolean userSelectedHotel = false;
 
-    	if (hotelType != null && !hotelType.isBlank()) {
-
-    	    hotelType = hotelType.trim().toLowerCase();
-
-    	    switch (hotelType) {
-    	        case "budget":
-    	            hotelType = "Budget";
-    	            userSelectedHotel = true;
-    	            break;
-
-    	        case "mid-range":
-    	        case "mid range":
-    	        case "midrange":
-    	            hotelType = "Mid-range";
-    	            userSelectedHotel = true;
-    	            break;
-
-    	        case "premium":
-    	        case "luxury":
-    	            hotelType = "Premium";
-    	            userSelectedHotel = true;
-    	            break;
-    	    }
-    	}
-
-
-
+if (budget != null && !budget.isEmpty()) {
+    userSelectedHotel = true;
+}
         
         LocalDate startDate = LocalDate.parse(start);
         LocalDate endDate = LocalDate.parse(end);
@@ -360,7 +336,7 @@ public class ItineraryService {
             List<Map<String, Object>> hotelsForRegion =
                     (totalDays == 1 || !userSelectedHotel)
                         ? List.of()
-                        : hotelService.getHotelsByRegionAndCategory(region, hotelType)
+                        : hotelService.getHotelsByRegionAndCategory(region, budget)
                             .stream()
                             .limit(2)
                             .map(h -> {
