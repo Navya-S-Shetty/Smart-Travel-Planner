@@ -16,7 +16,7 @@
 
 <body>
 
-    <!-- Navigation Bar -->
+  
     <nav class="glass-nav">
 
         <a href="../index.html" class="back-link">
@@ -47,7 +47,7 @@
     </nav>
 
 
-    <!-- Explore Header -->
+   
     <header class="explore-header">
 
         <h1 class="premium-title">Discovery Hub</h1>
@@ -56,7 +56,7 @@
             Curated experiences for every vibe
         </p>
 
-        <!-- Category Filters -->
+       
         <div class="filter-group">
 
             <button class="filter-btn active" data-filter="all">
@@ -88,10 +88,10 @@
     </header>
 
 
-    <!-- Destination Cards -->
+    
     <main class="explore-grid" id="exploreGrid">
 
-        <!-- 1. Coastal Soul -->
+       
         <div class="p-card">
             <h3>Coastal Soul</h3>
             <p>Mangalore, Udupi, Murudeshwar</p>
@@ -104,7 +104,7 @@
         </div>
 
 
-        <!-- 2. Ancient Stones -->
+       
         <div class="p-card">
             <h3>Ancient Stones</h3>
             <p>Hampi, Badami, Aihole</p>
@@ -117,7 +117,7 @@
         </div>
 
 
-        <!-- 3. Coffee Trails -->
+     
         <div class="p-card">
             <h3>Coffee Trails</h3>
             <p>Coorg</p>
@@ -130,7 +130,7 @@
         </div>
 
 
-        <!-- 4. Misty Peaks -->
+       
         <div class="p-card">
             <h3>Misty Peaks</h3>
             <p>Chikmagalur</p>
@@ -143,7 +143,7 @@
         </div>
 
 
-        <!-- 5. Wild West -->
+   
         <div class="p-card">
             <h3>Wild West</h3>
             <p>Dandeli, Gokarna, Karwar</p>
@@ -156,7 +156,7 @@
         </div>
 
 
-        <!-- 6. Royal Deccan -->
+       
         <div class="p-card">
             <h3>Royal Deccan</h3>
             <p>Mysore, Belur, Halebidu</p>
@@ -169,7 +169,7 @@
         </div>
 
 
-        <!-- 7. The Metro Pulse -->
+       
         <div class="p-card">
             <h3>The Metro Pulse</h3>
             <p>Bangalore, Nandi Hills</p>
@@ -184,40 +184,10 @@
     </main>
 
 
-    <!-- JavaScript -->
+  
     <script src="explore.js"></script>
 
-    <script>
-
-        // Fetch logged-in user's name
-        fetch('/api/user/me')
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Not logged in');
-                }
-
-                return response.text();
-            })
-            .then(name => {
-
-                document.getElementById('usernameDisplay').innerHTML =
-                    `<i class="fa-solid fa-user-circle"></i> Welcome, ${name}`;
-
-                document.getElementById('logoutBtn').style.display =
-                    'inline-block';
-
-            })
-            .catch(error => {
-
-                document.getElementById('usernameDisplay').innerHTML =
-                    `<i class="fa-solid fa-user-circle"></i> Guest Planner`;
-
-                document.getElementById('logoutBtn').style.display =
-                    'none';
-
-            });
-
-    </script>
+    
 
 </body>
 </html>
