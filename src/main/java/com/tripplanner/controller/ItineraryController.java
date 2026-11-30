@@ -1,46 +1,51 @@
 package com.tripplanner.controller;
-import org.springframework.security.core.Authentication;
-import com.tripplanner.dto.ItineraryResponse;
-import com.tripplanner.dto.SaveItineraryRequest;
-import org.springframework.security.core.context.SecurityContextHolder;
-import com.tripplanner.service.ItineraryService;
-import java.util.Map;
-import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
 
-@RestController
+import com.tripplanner.service.ItineraryService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+import jakarta.servlet.http.HttpSession;
+
+import java.util.Map;
+
+@Controller
 @RequestMapping("/api/itinerary")
 public class ItineraryController {
 
     @Autowired
     private ItineraryService itineraryService;
+
     @PostMapping("/generate")
-    public Map<String, Object> generate(
-    		 @RequestParam String city,
-    	        @RequestParam String category,
-    	        @RequestParam String pace,
-    	        @RequestParam String start,
-    	        @RequestParam String end,
-    	        @RequestParam String companion,
-    	        @RequestParam(required = false) String hotelType,
-    	        @RequestParam String travelMode   
+    public String generate(
+            @RequestParam String city,
+            @RequestParam List<String> category,
+            @RequestParam String pace,
+            @RequestParam String start,
+            @RequestParam String end,
+            @RequestParam String budget,
+            @RequestParam String travelMode,
+            HttpSession session) {
 
-    ) {
+        Map<String, Object> result =
+                itineraryService.buildFinalItinerary(
+                        city,
+                        String.join(",", category),
+                        pace,
+                        start,
+                        end,
+                        budget,
+                        travelMode
+                );
 
-        Authentication auth =
-                SecurityContextHolder.getContext().getAuthentication();
+        session.setAttribute("generatedItinerary", result);
 
-        String username = auth.getName();
-
-        System.out.println("LOGGED IN USER = " + username);
-
-        return itineraryService.buildFinalItinerary(
-            city, category, pace, start, end, companion, hotelType ,  travelMode
-        );
+        return "redirect:/results.html";
     }
-    
+}
+
+
+    @ResponseBody
     @PostMapping("/save")
     public void saveTrip(@RequestBody SaveItineraryRequest request) {
         itineraryService.saveItinerary(
@@ -48,7 +53,8 @@ public class ItineraryController {
             request.getItineraryJson()
         );
     }
-    
+
+    @ResponseBody
     @GetMapping("/my-trips")
     public List<ItineraryResponse> getMyTrips(Authentication authentication) {
 
@@ -63,6 +69,7 @@ public class ItineraryController {
 
     }
     
+    @ResponseBody
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<?> deleteTrip(@PathVariable Long id) {
         itineraryService.deleteTrip(id);
