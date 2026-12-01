@@ -173,7 +173,6 @@ public class ItineraryService {
             String pace,
             String start,
             String end,
-            String companion,
             String budget ,
             String travelMode
     )
